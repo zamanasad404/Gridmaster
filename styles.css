@@ -1,0 +1,87 @@
+/* GeoMorph • Audio Grid - styles.css */
+:root {
+  --bg: #0a0a0a;
+  --panel: rgba(16,16,16,0.75);
+  --txt: #eaeaea;
+  --muted: #999;
+  --accent: #7df;
+  --ghost: #2a2a2a;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html, body, button, input, select { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  overflow: hidden;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* allow smooth pointer gestures */
+  display: block;
+  background: radial-gradient(1200px 900px at 20% 20%, #101010, #070707 50%, #050505);
+}
+
+#ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: env(safe-area-inset-bottom);
+  padding: 0.75rem clamp(0.75rem, 2.5vw, 1rem);
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.2) 30%, rgba(0,0,0,0.66) 100%);
+  pointer-events: none;
+}
+
+#ui .row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+#ui .sliders label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#ui input[type="range"] {
+  width: clamp(120px, 25vw, 200px);
+}
+
+button, .file span, select {
+  border: 1px solid #1c1c1c;
+  background: var(--panel);
+  color: var(--txt);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+button:hover, .file:hover span, select:hover { background: #151515; }
+button:active, .file:active span { transform: translateY(1px); }
+
+button.primary { background: linear-gradient(180deg, #1e2630, #16202c); border-color: #223243; }
+button.ghost { background: var(--ghost); }
+
+.file input[type="file"] { display: none; }
+.file span { display: inline-block; }
+
+.hint {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  pointer-events: auto;
+}
